@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kitti Birthday Crossword</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Birthday puzzle</p>
+        <h1 id="page-title">Kitti titkos keresztrejtvénye</h1>
+        <p class="intro-copy">
+          Töltsd ki a közös legendákból rakott rejtvényt, majd a kiemelt
+          betűkből rakd össze a végső szót.
+        </p>
+      </section>
+
+      <section class="puzzle-layout" aria-label="Keresztrejtvény">
+        <div class="board-panel">
+          <div class="board-toolbar">
+            <div>
+              <p class="toolbar-label">Haladás</p>
+              <p class="progress-text" id="progressText">0 / 8 kész</p>
+            </div>
+            <button class="ghost-button" id="clearButton" type="button">
+              Újrakezdés
+            </button>
+          </div>
+          <div class="board-wrap" aria-label="Rejtvényrács">
+            <div class="crossword-grid" id="crosswordGrid"></div>
+          </div>
+        </div>
+
+        <aside class="clue-panel" aria-labelledby="clues-title">
+          <h2 id="clues-title">Kérdések</h2>
+          <ol class="clue-list" id="clueList"></ol>
+        </aside>
+      </section>
+
+      <section class="final-panel is-locked" id="finalPanel" aria-live="polite">
+        <div class="letter-stage">
+          <p class="stage-label">Kiemelt betűk</p>
+          <div class="letter-chips" id="letterChips" aria-hidden="true"></div>
+        </div>
+
+        <form class="final-form" id="finalForm">
+          <label for="finalAnswer">Végső megfejtés</label>
+          <div class="final-row">
+            <input
+              id="finalAnswer"
+              autocomplete="off"
+              inputmode="latin"
+              placeholder="Írd be a szót"
+              type="text"
+            />
+            <button type="submit">Megnézem</button>
+          </div>
+          <p class="form-message" id="formMessage">
+            A betűk akkor jelennek meg, ha minden válasz stimmel.
+          </p>
+        </form>
+      </section>
+
+      <section class="success-screen" id="successScreen" aria-hidden="true">
+        <div class="success-copy">
+          <p class="eyebrow">Unlocked</p>
+          <h2>RIZZLERS</h2>
+          <p>Ez bizony hivatalosan is legenda státusz.</p>
+        </div>
+        <img
+          src="./assets/For_Kitti.jpg"
+          alt="Közös emlékfotó Kittinek"
+          class="success-image"
+        />
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
